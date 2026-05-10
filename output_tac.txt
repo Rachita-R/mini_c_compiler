@@ -1,0 +1,50 @@
+  1: declare int x
+  2: declare int y
+  3: y = 5
+  4: declare float z
+  5: z = 3.14
+  6: array_declare int list[10]
+  7: t1 = y + 2
+  8: x = t1
+  9: list[0] = 10
+ 10: list[1] = 20
+ 11: t2 = x > 4
+ 12: if_false t2 goto L1
+ 13: t3 = x + 1
+ 14: x = t3
+ 15: goto L2
+ 16: L1:
+ 17: t4 = x - 1
+ 18: x = t4
+ 19: L2:
+ 20: declare int i
+ 21: i = 0
+ 22: L3:
+ 23: t5 = i < 5
+ 24: if_false t5 goto L4
+ 25: t6 = i + 1
+ 26: i = t6
+ 27: goto L3
+ 28: L4:
+ 29: declare int sum
+ 30: sum = 0
+ 31: declare int k
+ 32: k = 0
+ 33: L5:
+ 34: t7 = k < 3
+ 35: if_false t7 goto L6
+ 36: t8 = sum + k
+ 37: sum = t8
+ 38: t9 = k + 1
+ 39: k = t9
+ 40: goto L5
+ 41: L6:
+ 42: declare float result
+ 43: t10 = z * 2
+ 44: result = t10
+ 45: declare int flag
+ 46: t11 = x != y
+ 47: flag = t11
+ 48: print sum
+ 49: print result
+ 50: print x
