@@ -3,6 +3,10 @@ ir_generator.py  –  Three-Address Code (TAC) Generation
 Each instruction is a tuple:  (op, arg1, arg2, result)
 """
 
+# This file traverses the AST recursively and generates Three Address Code using 
+# temporary variables, labels, and quadruple instructions for declarations, 
+# expressions, arrays, loops, and conditional statements.
+
 class IRGenerator:
     def __init__(self):
         self.instructions = []
@@ -88,7 +92,7 @@ class IRGenerator:
             self.emit('LABEL', None, None, start_lbl)
             cond = self.generate(node[1])
             self.emit('IF_FALSE', cond, None, end_lbl)
-            self.generate(node[2])         # body
+            self.generate(node[2])         
             self.emit('GOTO', None, None, start_lbl)
             self.emit('LABEL', None, None, end_lbl)
 

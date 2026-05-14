@@ -43,6 +43,10 @@ class SymbolTable:
         return None
 
     # ── Pretty-print ──────────────────────────────────────
+    #This function formats and displays the symbol table. 
+    # It prints the column headings, iterates through all declared variables, 
+    # and shows each variable’s name, datatype, scope, and array size in an aligned tabular format.
+    
     def print_table(self):
         print("\n" + "═"*55)
         print("             SYMBOL TABLE")
@@ -68,6 +72,11 @@ class SemanticAnalyser:
         print(f"[SEMANTIC ERROR] {msg}")
 
     # ── Entry point ───────────────────────────────────────
+    # This analyse() function recursively traverses the AST and performs semantic checks. 
+    # It handles declarations, assignments, arrays, conditions, loops, and print statements. 
+    # It updates the symbol table, checks scopes, detects undeclared variables, 
+    # and verifies type compatibility before IR generation.
+    
     def analyse(self, node):
         if node is None:
             return None
@@ -136,6 +145,11 @@ class SemanticAnalyser:
             self.analyse(node[1])
 
         # ── Expressions ──────────────────────────────────
+        # This part analyses expressions in the AST. 
+        # It checks arithmetic operations, relational operations, unary minus, numbers, 
+        # identifiers, and array access. It returns the datatype of each expression and 
+        # reports errors if variables or arrays are used without declaration.
+        
         elif kind == 'binop':
             _, op, left, right = node
             lt = self.analyse(left)
@@ -173,11 +187,18 @@ class SemanticAnalyser:
         return None
 
     # ── Type helpers ─────────────────────────────────────
-    def _result_type(self, t1, t2):
+    
+    # This function performs type promotion. 
+    # If either operand is float, the expression result becomes float; otherwise it remains int.
+    def _result_type(self, t1, t2): 
         if t1 == 'float' or t2 == 'float':
             return 'float'
         return 'int'
 
+
+    # _result_type() determines the resulting datatype of expressions using type promotion, 
+    # while _check_assign_compat() validates assignment compatibility and 
+    # prevents unsafe assignments such as storing float values into int variables.
     def _check_assign_compat(self, lhs_type, rhs_type, name):
         if rhs_type is None or rhs_type == 'unknown':
             return
